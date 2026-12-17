@@ -20,10 +20,12 @@ export interface SiteConfig {
   monogram: string;
   seo: {
     homeTitle: string;
+    /** Opens the daily homepage title: "<phrase> 17.12.2026: Karunya Plus KN-654 Live". */
+    homePhrase: string;
     homeDescription: string;
     titleSuffix: string;
     keywords: string[];
-    /** "{lottery}" and "{date}" are replaced. */
+    /** "{lottery}", "{code}", "{date}" and "{numeric}" (16.12.2026) are replaced. */
     lotteryTitle: string;
     lotteryDescription: string;
     drawTitle: string;
@@ -32,6 +34,15 @@ export interface SiteConfig {
     upcomingTitle: string;
     upcomingDescription: string;
     upcomingLead: string;
+    /** Takes "{date}", "{numeric}" (16.12.2026) and "{weekday}". */
+    yesterdayTitle: string;
+    yesterdayDescription: string;
+    /** Takes "{month}". */
+    chartTitle: string;
+    chartDescription: string;
+    /** Takes "{year}". */
+    bumperTitle: string;
+    bumperDescription: string;
   };
   home: {
     heading: string;
@@ -55,22 +66,35 @@ export const site: SiteConfig = {
   colors: { brand: "#1B2A4E", brandDark: "#111B36", accent: "#8A2638", paper: "#FFFFFF", ink: "#141A2B" },
   monogram: "KS",
   seo: {
-    homeTitle: "Kerala State Lottery Result Today – Full Prize List",
+    homeTitle: "Kerala State Lottery Result Today 3 PM – Full List",
+    homePhrase: "Kerala State Lottery Result Today",
     homeDescription:
-      "Kerala State lottery result today with the complete prize list: 1st prize to 9th prize, consolation numbers and prize amounts for each draw.",
+      "Kerala State lottery result today at 3 PM with the complete prize list: 1st to 9th prize, consolation numbers and amounts. Yesterday's result and chart included.",
     titleSuffix: "Kerala State Lottery Result",
-    keywords: ["kerala state lottery result", "kerala state lotteries result today", "kerala lottery result full list", "kerala lottery prize list"],
-    lotteryTitle: "{lottery} Lottery Result – Complete Prize List",
+    keywords: ["kerala state lottery result","kerala state lottery result today","kerala state lottery result yesterday","kerala state lottery result today 3pm","kerala state lotteries result today","kerala state lottery result live","kerala lottery prize list"],
+    lotteryTitle: "{lottery} Lottery Result Today – Kerala State Lottery",
     lotteryDescription:
       "{lottery} Kerala State lottery result with the full list of winning numbers for every prize tier, plus earlier {lottery} draws.",
     drawTitle: "{lottery} {code} Lottery Result {date} – Full List",
     drawDescription:
-      "Full {lottery} {code} lottery result for {date}: all winning numbers from the 1st prize to the 9th prize with prize amounts.",
-    upcomingTitle: "{lottery} {code} Lottery Result {date} – Draw Date, Time and Prize Structure",
+      "Kerala State lottery {lottery} {code} result {date} ({numeric}): full list of winning numbers from the 1st prize to the 9th prize with amounts.",
+    upcomingTitle: "{lottery} {code} Lottery Result {date} – Date and Prize",
     upcomingDescription:
       "Kerala State lottery {lottery} {code}: draw on {weekday}, {date} at {time}, first prize {jackpot}. Prize structure now, the full result list after the draw.",
     upcomingLead:
       "{lottery} {code} is drawn on {weekday}, {date} at {time}. This page lists the prize structure before the draw and the complete result sheet after it.",
+    yesterdayTitle:
+      "Kerala State Lottery Result Yesterday – {date}",
+    yesterdayDescription:
+      "Kerala State lottery result yesterday, {weekday} {date} ({numeric}): complete prize list from the 1st prize to the 9th prize.",
+    chartTitle:
+      "Kerala State Lottery Result Chart {month}",
+    chartDescription:
+      "Kerala State lottery result chart, {month}: all draws of the month with draw number, date and first prize ticket.",
+    bumperTitle:
+      "Kerala State Bumper Lottery {year} – Dates and Prize List",
+    bumperDescription:
+      "Kerala State bumper lottery {year}: draw dates, first prizes, ticket price list and the result of each bumper draw.",
   },
   home: {
     heading: "Kerala State lottery result",

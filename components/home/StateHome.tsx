@@ -6,7 +6,7 @@ import { getDrawTitle } from "@/lib/draws";
 import type { HomeData } from "@/lib/home";
 import { site } from "@/lib/site";
 import { formatDate, formatWeekday } from "@/lib/time";
-import { AboutBlock, HomeFaq, NoResults, TodayStatus } from "./blocks";
+import { AboutBlock, HomeFaq, NoResults, TodayStatus, PreviousResult } from "./blocks";
 
 /** State site: the result laid out as a ruled sheet, facts first, every tier in one table. */
 const StateHome = ({ data }: { data: HomeData }) => (
@@ -42,7 +42,7 @@ const StateHome = ({ data }: { data: HomeData }) => (
         <PrizeTiers draw={data.featured} layout="table" />
       </section>
     ) : (
-      <NoResults />
+      <NoResults data={data} />
     )}
     <section aria-labelledby="recent-heading">
       <h2 id="recent-heading">Previous results</h2>
@@ -52,6 +52,7 @@ const StateHome = ({ data }: { data: HomeData }) => (
       <h2 id="schedule-heading">Weekly draw schedule</h2>
       <ScheduleTable today={formatWeekday(data.today)} />
     </section>
+    <PreviousResult data={data} />
     <AboutBlock />
     <HomeFaq />
   </div>
