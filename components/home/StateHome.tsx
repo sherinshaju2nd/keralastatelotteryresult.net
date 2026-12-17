@@ -1,4 +1,5 @@
 import { FirstPrize, PrizeTiers } from "@/components/DrawResult";
+import NextBumper from "@/components/NextBumper";
 import ResultList from "@/components/ResultList";
 import ScheduleTable from "@/components/ScheduleTable";
 import { getDrawTitle } from "@/lib/draws";
@@ -15,6 +16,7 @@ const StateHome = ({ data }: { data: HomeData }) => (
       <p className="lead">{site.home.lead}</p>
     </header>
     <TodayStatus data={data} />
+    <NextBumper bumper={data.nextBumper} />
     {data.featured ? (
       <section aria-labelledby="sheet-heading">
         <h2 id="sheet-heading">

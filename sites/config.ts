@@ -28,6 +28,10 @@ export interface SiteConfig {
     lotteryDescription: string;
     drawTitle: string;
     drawDescription: string;
+    /** Before the draw. Also takes "{weekday}", "{time}" and "{jackpot}". */
+    upcomingTitle: string;
+    upcomingDescription: string;
+    upcomingLead: string;
   };
   home: {
     heading: string;
@@ -62,6 +66,11 @@ export const site: SiteConfig = {
     drawTitle: "{lottery} {code} Lottery Result {date} – Full List",
     drawDescription:
       "Full {lottery} {code} lottery result for {date}: all winning numbers from the 1st prize to the 9th prize with prize amounts.",
+    upcomingTitle: "{lottery} {code} Lottery Result {date} – Draw Date, Time and Prize Structure",
+    upcomingDescription:
+      "Kerala State lottery {lottery} {code}: draw on {weekday}, {date} at {time}, first prize {jackpot}. Prize structure now, the full result list after the draw.",
+    upcomingLead:
+      "{lottery} {code} is drawn on {weekday}, {date} at {time}. This page lists the prize structure before the draw and the complete result sheet after it.",
   },
   home: {
     heading: "Kerala State lottery result",
