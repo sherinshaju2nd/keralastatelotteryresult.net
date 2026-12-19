@@ -1620,3 +1620,414 @@ a.sched-date {
 .result-tools {
   background: #eef1f6;
 }
+
+/* ==========================================================================
+   Homepage: today's draw notice and the result sheets
+   ========================================================================== */
+
+/* Keeps a date or draw number (19.12.2026, KR-780) on one line. */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Today's draw, set like a printed notice: a navy title bar over a ruled body. */
+.draw-notice {
+  border: 1px solid #1b2a4e;
+  outline: 3px double #1b2a4e;
+  outline-offset: 3px;
+  background: #fff;
+}
+
+.dn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  background: #1b2a4e;
+  color: #fff;
+}
+
+.dn-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dn-name {
+  margin: 1.1rem 1rem 0.8rem;
+  padding: 0;
+  border: 0;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.dn-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 1rem;
+  border-top: 1px solid #c9d0dc;
+  border-bottom: 1px solid #c9d0dc;
+}
+
+.dn-facts div {
+  padding: 0.55rem 0.75rem;
+}
+
+.dn-facts div + div {
+  border-left: 1px solid #c9d0dc;
+}
+
+.dn-facts dt {
+  color: #56607a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dn-facts dd {
+  margin: 0.15rem 0 0;
+  color: #1b2a4e;
+  font-weight: 700;
+}
+
+.dn-bumper {
+  margin: 0.9rem 1rem 0;
+  padding: 0.55rem 0.8rem;
+  border-left: 4px solid #8a2638;
+  background: #f7ecee;
+  color: #5c1626;
+  font-weight: 600;
+}
+
+.dn-clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin: 1rem 1rem 0;
+}
+
+.dn-clock-label {
+  margin: 0;
+  color: #56607a;
+  font-family: var(--display);
+  font-size: 1.1rem;
+}
+
+.draw-notice .countdown {
+  color: #8a2638;
+  font-size: clamp(2.4rem, 7vw, 3.4rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dn-note {
+  margin: 1rem 1rem 0;
+}
+
+.dn-cta {
+  display: inline-block;
+  margin: 1.1rem 1rem 1.1rem;
+  padding: 0.6rem 1.1rem;
+  background: #8a2638;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dn-cta:hover,
+.dn-cta:focus-visible {
+  background: #6f1e2d;
+  color: #fff;
+}
+
+.draw-notice.is-live .dn-bar {
+  background: #8a2638;
+}
+
+.draw-notice.is-off .dn-bar {
+  background: #56607a;
+}
+
+/* The countdown has reached zero: its "begins in" caption goes, even before the page refreshes. */
+.dn-clock:has(.countdown.is-live, .countdown.is-done) .dn-clock-label,
+.bn-clock:has(.countdown.is-live, .countdown.is-done) .bn-clock-label {
+  display: none;
+}
+
+.draw-notice .countdown.is-live,
+.draw-notice .countdown.is-done,
+.bn-clock .countdown.is-live,
+.bn-clock .countdown.is-done {
+  font-size: 1.6rem;
+}
+
+.result-sheet .btn {
+  margin-top: 0.5rem;
+}
+
+.state-intro {
+  padding: 1rem 1.1rem;
+  border-left: 4px solid #1b2a4e;
+  background: #f5f7fb;
+}
+
+.state-intro p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 34rem) {
+  .dn-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .dn-facts div + div {
+    border-left: 0;
+    border-top: 1px solid #c9d0dc;
+  }
+}
+
+/* Lotteries page: "Drawn today" / "Drawn tomorrow" label. */
+.lc-tag {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid #8a2638;
+  color: #8a2638;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lottery-cards .is-next a {
+  border-color: #8a2638;
+  border-width: 2px;
+  background: #fbf5f6;
+}
+
+/* ==========================================================================
+   Bumper page: an official notice and a numbered register
+   ========================================================================== */
+
+.bumper-notice {
+  padding: 6px;
+  border: 1px solid #1b2a4e;
+  background: #fff;
+}
+
+.bn-frame {
+  padding: 1.6rem 1.75rem 1.75rem;
+  border: 3px double #1b2a4e;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    repeating-linear-gradient(45deg, #eef1f6 0 6px, #fff 6px 12px);
+}
+
+.bn-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.6rem;
+  color: #56607a;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bn-kicker span {
+  padding: 0.2rem 0.6rem;
+  border: 2px solid #8a2638;
+  color: #8a2638;
+  transform: rotate(-3deg);
+}
+
+.bumper-notice h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+  border-bottom: 2px solid #1b2a4e;
+}
+
+.bn-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.bn-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bn-table th,
+.bn-table td {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid #c9d0dc;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.bn-table th {
+  width: 9rem;
+  color: #56607a;
+  font-weight: 600;
+}
+
+.bn-table td {
+  color: #1b2a4e;
+  font-weight: 700;
+}
+
+.bn-table td.bn-prize {
+  color: #8a2638;
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.bn-clock {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.25rem 1rem;
+  background: #1b2a4e;
+  color: #fff;
+  text-align: center;
+}
+
+.bn-clock-label {
+  margin: 0;
+  color: #c9d0dc;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bn-clock .countdown {
+  color: #fff;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  white-space: nowrap;
+}
+
+.bn-cta {
+  padding: 0.55rem 1rem;
+  background: #8a2638;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bn-cta:hover,
+.bn-cta:focus-visible {
+  background: #a63045;
+  color: #fff;
+}
+
+.bumper-register {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-entry {
+  padding: 1.1rem 1.2rem 1rem;
+  border: 1px solid #c9d0dc;
+  border-top: 4px solid #1b2a4e;
+  background: #fff;
+}
+
+.br-no {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  color: #56607a;
+  font-family: var(--display);
+  font-size: 0.95rem;
+}
+
+.br-flag {
+  padding: 0.1rem 0.5rem;
+  background: #8a2638;
+  color: #fff;
+  font-family: var(--body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.br-entry h3 {
+  margin: 0.3rem 0 0.4rem;
+  font-size: 1.25rem;
+}
+
+.br-entry h3 a {
+  color: #1b2a4e;
+  text-decoration: none;
+}
+
+.br-entry h3 a:hover {
+  text-decoration: underline;
+}
+
+.br-prize {
+  margin: 0 0 0.75rem;
+  color: #8a2638;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.br-rows {
+  margin: 0;
+}
+
+.br-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-top: 1px dotted #c9d0dc;
+  font-size: 0.92rem;
+}
+
+.br-rows dt {
+  color: #56607a;
+}
+
+.br-rows dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.br-entry.is-next {
+  border-color: #8a2638;
+  border-top-color: #8a2638;
+  box-shadow: 0 0 0 1px #8a2638;
+  background: #fbf5f6;
+}
+
+@media (max-width: 44rem) {
+  .bn-body {
+    grid-template-columns: 1fr;
+  }
+
+  .bn-frame {
+    padding: 1.1rem;
+  }
+}

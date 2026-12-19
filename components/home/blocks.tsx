@@ -5,10 +5,11 @@ import Link from "@/components/Link";
 import StatusBadge, { describePostponed, postponedLabel } from "@/components/StatusBadge";
 import { getDrawTitle, type Draw } from "@/lib/draws";
 import type { HomeData } from "@/lib/home";
+import { getWeeklyLotteryForDate } from "@/lib/lotteries";
 import { formatDate, formatWeekday } from "@/lib/i18n/format";
 import { t } from "@/lib/i18n/t";
 import { lotteryPath, site } from "@/lib/site";
-import { formatDrawTime } from "@/lib/time";
+import { formatDrawTime, formatNumericDate } from "@/lib/time";
 import type { FaqItem } from "@/sites/config";
 
 /** "Karunya Plus KN-123, Thursday 17 December 2026". */
@@ -91,7 +92,10 @@ export const TodayStatus = ({ data }: { data: HomeData }) => {
         </Link>
         {isBumperDay ? (
           <p className="status-extra">
-            {t("Bumper day: first prize {jackpot}. The weekly lottery is not drawn today.", { jackpot: todayLottery.jackpot })}
+            {t("Bumper day ({jackpot} 1st prize): there is no {weekly} draw today.", {
+              jackpot: todayLottery.jackpot,
+              weekly: getWeeklyLotteryForDate(today).name,
+            })}
           </p>
         ) : null}
       </div>
@@ -109,10 +113,26 @@ export const AboutBlock = () => (
   </section>
 );
 
-/** The site's own homepage questions (also used for the FAQ structured data). */
-export const getHomeFaq = (): FaqItem[] => site.home.faq.map(({ q, a }) => ({ q: t(q), a: t(a) }));
+/**
+ * The site's own homepage questions (also used for the FAQ structured data), filled with today's
+ * draw. On a holiday or postponed day the first answer says so instead of naming a draw.
+ */
+export const getHomeFaq = (data: HomeData): FaqItem[] => {
+  const { today, todayLottery, todayCode, startMinutes, postponed } = data;
+  const values = {
+    lottery: todayLottery.name,
+    code: todayCode,
+    weekday: formatWeekday(today),
+    date: formatDate(today),
+    time: formatDrawTime(startMinutes),
+  };
+  return site.home.faq.map(({ q, a }, index) => ({
+    q: t(q),
+    a: postponed && index < 2 ? describePostponed(postponed, todayLottery.name) : t(a, values).replace(/\s+/g, " "),
+  }));
+};
 
-export const HomeFaq = () => <Faq heading={t(site.home.faqHeading)} items={getHomeFaq()} />;
+export const HomeFaq = ({ data }: { data: HomeData }) => <Faq heading={t(site.home.faqHeading)} items={getHomeFaq(data)} />;
 
 /** `label` is English source text. */
 export const FullResultLink = ({ draw, label = "Open the full result" }: { draw: Draw; label?: string }) => (
@@ -158,3 +178,77 @@ export const PreviousResult = ({ data }: { data: HomeData }) =>
       </p>
     </section>
   ) : null;
+
+/**
+ * Today's draw at the top of the homepage while its first prize is not out yet: the lottery,
+ * draw number, first prize and a large countdown. From the start time it says the draw is on and
+ * the result is awaited; on a holiday or postponed day it shows the notice instead.
+ */
+export const TodayDrawCard = ({ data }: { data: HomeData }) => {
+  const { today, todayLottery, todayCode, startMinutes, postponed, awaiting, phase, status, isBumperDay } = data;
+  const lottery = todayLottery.name;
+  const name = `${t(lottery)} ${todayCode}`.trim();
+  const todayPath = lotteryPath(todayLottery.code, today);
+  const time = formatDrawTime(startMinutes);
+  const started = awaiting || status === "live";
+
+  return (
+    <section className={`draw-notice${postponed ? " is-off" : started ? " is-live" : ""}`} aria-labelledby="draw-notice-name">
+      <div className="dn-bar">
+        <span className="dn-label">
+          {t("Today's draw")} · {formatWeekday(today)} {formatNumericDate(today)}
+        </span>
+        {postponed ? (
+          <StatusBadge kind="postponed" label={postponedLabel(postponed)} />
+        ) : started ? (
+          <StatusBadge kind="live" label={phase === "after" ? "Result awaited" : "Draw in progress"} />
+        ) : null}
+      </div>
+      <h2 id="draw-notice-name" className="dn-name">
+        {name}
+      </h2>
+      <dl className="dn-facts">
+        <div>
+          <dt>{t("1st prize")}</dt>
+          <dd>{t(todayLottery.jackpot)}</dd>
+        </div>
+        <div>
+          <dt>{t("Draw time")}</dt>
+          <dd>{time} IST</dd>
+        </div>
+        <div>
+          <dt>{t("Ticket")}</dt>
+          <dd>{todayLottery.ticketPrice}</dd>
+        </div>
+      </dl>
+      {isBumperDay ? (
+        <p className="dn-bumper">
+          {t("{weekly} is not drawn today: the {lottery} takes its place on the result sheet.", {
+            lottery,
+            weekly: getWeeklyLotteryForDate(today).name,
+          })}
+        </p>
+      ) : null}
+
+      {postponed ? (
+        <p className="dn-note">{describePostponed(postponed, lottery)}</p>
+      ) : started ? (
+        <p className="dn-note">
+          {t(
+            "The {lottery} draw has been under way since {time}. Prizes are added to the result sheet as they are read out, from the 1st prize down, and this page refreshes on its own.",
+            { lottery, time },
+          )}
+        </p>
+      ) : (
+        <div className="dn-clock">
+          <p className="dn-clock-label">{t("Draw begins in")}</p>
+          <Countdown date={today} startMinutes={startMinutes} />
+        </div>
+      )}
+
+      <Link className="dn-cta" href={todayPath}>
+        {started ? t("Follow the {lottery} result sheet live", { lottery }) : t("Open the {name} result sheet", { name })}
+      </Link>
+    </section>
+  );
+};

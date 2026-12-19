@@ -37,6 +37,12 @@ export interface SiteConfig {
     homePhrase: string;
     homeDescription: string;
     titleSuffix: string;
+    /**
+     * Daily homepage title and description. Take "{phrase}" (homePhrase), "{name}" (lottery and draw
+     * number), "{numeric}" (19.12.2026), "{dashed}" (19-12-2026), "{date}" and "{weekday}".
+     */
+    homeTitleToday: string;
+    homeDescriptionToday: string;
     keywords: string[];
     /** "{lottery}", "{code}", "{date}" and "{numeric}" (16.12.2026) are replaced. */
     lotteryTitle: string;
@@ -85,6 +91,9 @@ export const site: SiteConfig = {
     homeDescription:
       "Kerala State lottery result today at 3 PM with the complete prize list: 1st to 9th prize, consolation numbers and amounts. Yesterday's result and chart included.",
     titleSuffix: "Kerala State Lottery Result",
+    homeTitleToday: "{phrase} {numeric} {name}",
+    homeDescriptionToday:
+      "Kerala State lottery result today 3 PM, {weekday} {numeric}: {name} full prize list, 1st to 9th prize numbers, amounts and yesterday's result.",
     keywords: ["kerala state lottery result","kerala state lottery result today","kerala state lottery result yesterday","kerala state lottery result today 3pm","kerala state lotteries result today","kerala state lottery result live","kerala lottery prize list"],
     lotteryTitle: "{lottery} Lottery Result Today – Kerala State Lottery",
     lotteryDescription:
@@ -119,11 +128,17 @@ export const site: SiteConfig = {
       "From the 4th prize down, the result lists four-digit numbers. If the last four digits of your ticket match one of them, you win that prize whatever your series is.",
       "Numbers on this site are arranged in ascending order within each tier, the same way the Directorate prints them, so a long list can be scanned quickly. The Kerala Government Gazette remains the final authority for every claim.",
     ],
-    faqHeading: "About the results",
+    faqHeading: "Kerala State lottery result: common questions",
+    // {lottery}, {code}, {weekday}, {date} and {time} are today's draw (see getHomeFaq). On a holiday
+    // the first two answers are replaced by the notice. "Jackpot" only ever means a draw's 1st prize.
     faq: [
       {
-        q: "Which lotteries does the Kerala State Lotteries Department run?",
-        a: "Seven weekly lotteries, one for each day: Samrudhi (Sunday), Bhagyathara (Monday), Sthree Sakthi (Tuesday), Dhanalekshmi (Wednesday), Karunya Plus (Thursday), Suvarna Keralam (Friday) and Karunya (Saturday). Six bumper lotteries are drawn through the year.",
+        q: "Which Kerala State lottery is drawn today?",
+        a: "{lottery} {code}, on {weekday}, {date}. The draw begins at {time} at Gorky Bhavan, Thiruvananthapuram, and the full prize list fills in on this page from the 1st prize down to the 9th.",
+      },
+      {
+        q: "When is the full Kerala State lottery result list ready?",
+        a: "The 1st prize is read out within minutes of the {time} start. The complete list, ending with the four-digit numbers of the lowest prize, normally follows in about an hour.",
       },
       {
         q: "Is this the official Kerala lottery website?",
@@ -134,12 +149,32 @@ export const site: SiteConfig = {
         a: "The letters identify the lottery and the number counts its draws. DL-82, for example, is the 82nd Dhanalekshmi draw.",
       },
       {
+        q: "Is \"jackpot\" the name of a Kerala lottery?",
+        a: "No. People often say jackpot when they mean the 1st prize of a draw. Every lottery the department runs has its own name, such as {lottery}; there is no lottery called jackpot.",
+      },
+      {
         q: "Which prizes can an agent pay directly?",
         a: "Prizes up to ₹5,000 can be collected from any authorised lottery agent in Kerala. Larger prizes are claimed from the District Lottery Office, the Directorate, or through a bank.",
       },
       {
         q: "How long do I have to claim a prize?",
-        a: "Claim within the period printed on the back of your ticket, counted from the draw date. Submit the original ticket with your name, address and signature on the reverse.",
+        a: "Usually 30 days from the draw date; the exact period is printed on the back of the ticket. Submit the original ticket with your name, address and signature on the reverse.",
+      },
+      {
+        q: "Can Kerala State lottery tickets be bought online?",
+        a: "No. The department sells paper tickets only, through authorised agents and sellers in Kerala. An app or website offering tickets or \"guaranteed\" numbers is not official.",
+      },
+      {
+        q: "Does any number, app or method improve the chance of winning?",
+        a: "No. Every prize is decided by a random draw held in public, so past results say nothing about the next one.",
+      },
+      {
+        q: "When did the Kerala State lottery begin?",
+        a: "The Kerala State Lotteries Department was formed on 1 September 1967, the first in India run by a state government. Its first ticket went on sale on 1 November 1967, Kerala Piravi day.",
+      },
+      {
+        q: "How many bumper draws are held in a year?",
+        a: "Six: Christmas-New Year, Summer, Vishu, Monsoon, Thiruvonam (Onam) and Pooja. Each is listed with its usual month further up this page.",
       },
     ],
   },

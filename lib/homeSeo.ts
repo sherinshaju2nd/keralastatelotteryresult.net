@@ -4,13 +4,11 @@
  * answers dated searches such as "kerala lottery result 17.12.2026" and "karunya plus KN-654 result".
  */
 import { describePostponed } from "@/components/StatusBadge";
-import { hasFirstPrize } from "./draws";
 import type { HomeData } from "./home";
-import { formatDate } from "./i18n/format";
+import { formatDate, formatWeekday } from "./i18n/format";
 import { t } from "./i18n/t";
-import { getExpectedDrawCode } from "./schedule";
 import { SITE_URL, absoluteUrl, lotteryPath, site } from "./site";
-import { drawStartIso, formatDrawTime, formatNumericDate } from "./time";
+import { drawStartIso, formatNumericDate } from "./time";
 
 export interface HomeSeo {
   title: string;
@@ -20,7 +18,7 @@ export interface HomeSeo {
 }
 
 export const getHomeSeo = async (data: HomeData): Promise<HomeSeo> => {
-  const { today, todayLottery, todayDraw, postponed, startMinutes } = data;
+  const { today, todayLottery, postponed, startMinutes } = data;
   const numeric = formatNumericDate(today);
   const phrase = t(site.seo.homePhrase);
   const about = t(site.seo.homeDescription);
@@ -33,16 +31,20 @@ export const getHomeSeo = async (data: HomeData): Promise<HomeSeo> => {
     };
   }
 
-  const code = todayDraw?.draw_code ?? (await getExpectedDrawCode(todayLottery));
-  const name = `${t(todayLottery.name)} ${code}`.trim();
-  const ticket = todayDraw && hasFirstPrize(todayDraw) ? todayDraw.first.ticket : undefined;
-  const values = { name, date: formatDate(today), numeric, time: formatDrawTime(startMinutes), ticket };
+  const name = `${t(todayLottery.name)} ${data.todayCode}`.trim();
+  const values = {
+    phrase,
+    name,
+    numeric,
+    dashed: numeric.replace(/\./g, "-"),
+    date: formatDate(today),
+    weekday: formatWeekday(today),
+  };
 
   return {
-    title: ticket ? `${phrase} ${numeric}: ${name} – ${ticket}` : `${phrase} ${numeric}: ${name} ${t("Live")}`,
-    description: ticket
-      ? `${t("{name} result today, {date} ({numeric}): first prize {ticket}.", values)} ${about}`
-      : `${t("{name} is drawn today, {date} ({numeric}) at {time}.", values)} ${about}`,
+    // The same pattern before and after the draw, so the title in search results stays stable all day.
+    title: t(site.seo.homeTitleToday, values),
+    description: t(site.seo.homeDescriptionToday, values),
     event: {
       "@type": "Event",
       name: t("{name} lottery draw", values),
