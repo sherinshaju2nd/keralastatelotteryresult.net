@@ -52,7 +52,7 @@ export const TodayStatus = ({ data }: { data: HomeData }) => {
           <p className="status-text">
             {finished
               ? t("Today's {lottery} result is complete.", { lottery })
-              : t("Today's {lottery} draw is being announced. New numbers appear here within seconds.", { lottery })}
+              : t("Today's {lottery} numbers are being announced, and each new one shows here within seconds.", { lottery })}
           </p>
           <Link className="status-link" href={todayPath}>
             {finished
@@ -70,7 +70,7 @@ export const TodayStatus = ({ data }: { data: HomeData }) => {
       <div className="status is-in">
         <div className="status-body">
           <Link className="status-link" href={todayPath}>
-            {t("Follow the {lottery} draw on today's page", { lottery })}
+            {t("Follow today's {lottery} draw on its result sheet page", { lottery })}
           </Link>
         </div>
       </div>
@@ -81,14 +81,14 @@ export const TodayStatus = ({ data }: { data: HomeData }) => {
     <div className="status">
       <div className="status-body">
         <p className="status-text">
-          {t("Today, {weekday}: {lottery} is drawn at {time}.", {
+          {t("{lottery} is drawn today, {weekday}, at {time}.", {
             weekday: formatWeekday(today),
             lottery,
             time: formatDrawTime(startMinutes),
           })}
         </p>
         <Link className="status-link" href={todayPath}>
-          {t("Today's {lottery} draw: timer, prize structure and result", { lottery })}
+          {t("Today's {lottery} draw: countdown, prize structure and result sheet", { lottery })}
         </Link>
         {isBumperDay ? (
           <p className="status-extra">
@@ -154,13 +154,13 @@ export const NoResults = ({ data }: { data: HomeData }) =>
       </p>
       <p>
         {t(
-          "Today's {lottery} draw started at {time}. The first prize number appears here as soon as it is announced, and this page updates by itself.",
+          "The {lottery} draw began at {time} today. The 1st prize number shows here as soon as it is read out, and the page refreshes on its own.",
           { lottery: data.todayLottery.name, time: formatDrawTime(data.startMinutes) },
         )}
       </p>
     </div>
   ) : (
-    <p className="empty">{t("Results could not be loaded right now. Please reload the page in a moment.")}</p>
+    <p className="empty">{t("The result sheets could not be loaded at the moment. Please refresh the page in a little while.")}</p>
   );
 
 /** The latest earlier result, moved to the lower part of the page while today's draw is awaited. */

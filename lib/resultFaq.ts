@@ -29,11 +29,11 @@ export const buildResultFaq = (draw: Draw, lottery: Lottery): FaqItem[] => {
     ...(hasFirstPrize(draw) && first
       ? [
           {
-            q: t("What is the {lottery} {code} first prize number?", values),
+            q: t("Which ticket won the {lottery} {code} 1st prize?", values),
             a: t(
               place
-                ? "The {lottery} {code} first prize of {amount} went to ticket {ticket}, sold in {place}. The draw was held on {date}."
-                : "The {lottery} {code} first prize of {amount} went to ticket {ticket}. The draw was held on {date}.",
+                ? "In the {lottery} {code} draw on {date}, ticket {ticket}, sold in {place}, won the 1st prize of {amount}."
+                : "In the {lottery} {code} draw on {date}, ticket {ticket} won the 1st prize of {amount}.",
               values,
             ),
           },
@@ -42,11 +42,11 @@ export const buildResultFaq = (draw: Draw, lottery: Lottery): FaqItem[] => {
     ...(second
       ? [
           {
-            q: t("What is the {lottery} {code} second prize number?", values),
+            q: t("Which ticket won the {lottery} {code} 2nd prize?", values),
             a:
               second.tickets.length === 1
-                ? t("The second prize of {amount} went to ticket {ticket}.", { amount: second.amount, ticket: second.tickets[0] })
-                : t("{count} tickets won the second prize of {amount} each. They are listed in the result above.", {
+                ? t("Ticket {ticket} won the 2nd prize of {amount}.", { amount: second.amount, ticket: second.tickets[0] })
+                : t("The 2nd prize of {amount} went to {count} tickets each; all of them are in the result sheet above.", {
                     count: second.tickets.length,
                     amount: second.amount,
                   }),
@@ -54,13 +54,13 @@ export const buildResultFaq = (draw: Draw, lottery: Lottery): FaqItem[] => {
         ]
       : []),
     {
-      q: t("When was the {lottery} {code} draw held?", values),
-      a: t("On {weekday}, {date} ({numeric}) at {time}, at Gorky Bhavan in Thiruvananthapuram.", values),
+      q: t("Which day was the {lottery} {code} draw held?", values),
+      a: t("At {time} on {weekday}, {date} ({numeric}), at Gorky Bhavan, Thiruvananthapuram.", values),
     },
     {
       q: t("How do I claim a {lottery} prize?", values),
       a: t(
-        "Prizes up to ₹5,000 are paid by any authorised lottery agent in Kerala. For larger prizes, submit the signed original ticket with ID proof to the District Lottery Office, the Directorate of Kerala State Lotteries or a bank, within the claim period printed on the ticket.",
+        "Any authorised lottery agent in Kerala pays prizes of up to ₹5,000. For bigger prizes, hand in the signed original ticket with ID proof at the District Lottery Office, the Directorate of Kerala State Lotteries or a bank, within the claim period printed on the ticket.",
       ),
     },
   ];

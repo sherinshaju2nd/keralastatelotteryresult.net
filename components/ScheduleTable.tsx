@@ -69,7 +69,7 @@ const ScheduleTable = ({
       <div className="sheet-scroll">
         <table>
           <caption>
-            {t("Bumper lotteries through the year, drawn at {time}", { time: formatDrawTime(BUMPER_START_MINUTES) })}
+            {t("Bumper lotteries of the year (draw time {time})", { time: formatDrawTime(BUMPER_START_MINUTES) })}
           </caption>
           <thead>
             <tr>

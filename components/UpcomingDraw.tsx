@@ -42,25 +42,25 @@ export const buildUpcomingFaq = (info: UpcomingDrawInfo, previous: Draw | null):
     {
       q: t("When is the {lottery} {code} draw?", values),
       a: t(
-        "The {lottery} {code} draw is on {weekday}, {date} at {time} Indian time. It is held at Gorky Bhavan, near Bakery Junction in Thiruvananthapuram.",
+        "{lottery} {code} will be drawn at {time} IST on {weekday}, {date}, at Gorky Bhavan near Bakery Junction, Thiruvananthapuram.",
         values,
       ),
     },
     {
-      q: t("What is the first prize of {lottery} {code}?", values),
-      a: t("The first prize is {jackpot}. A {lottery} ticket costs {price}.", values),
+      q: t("How much is the {lottery} {code} 1st prize?", values),
+      a: t("{lottery} has a 1st prize of {jackpot}, and a ticket costs {price}.", values),
     },
     {
-      q: t("What time is the {lottery} result published?", values),
+      q: t("At what time is the {lottery} result sheet published?", values),
       a: t(
-        "The first prize is usually announced within minutes of the {time} start. The complete {lottery} result is normally out by about {end}.",
+        "The 1st prize normally comes within minutes of the {time} start, and the complete {lottery} prize list is usually out by around {end}.",
         values,
       ),
     },
     {
-      q: t("Where can I check the {lottery} {code} result?", values),
+      q: t("Where do I check the {lottery} {code} result sheet?", values),
       a: t(
-        "On this page. The winning numbers are added here while the draw runs, and you can type your ticket number into the checker to compare it. Confirm any prize with the Kerala Government Gazette result before you claim.",
+        "Right here. Winning numbers are added to this page during the draw, and you can enter your ticket number in the checker to compare it. Before claiming, confirm any prize with the Kerala Government Gazette result.",
       ),
     },
     ...(previous && hasFirstPrize(previous)
@@ -69,8 +69,8 @@ export const buildUpcomingFaq = (info: UpcomingDrawInfo, previous: Draw | null):
             q: t("What was the last {lottery} result?", values),
             a: t(
               place
-                ? "The last draw was {prevCode} on {prevDate}. The first prize went to ticket {ticket}, sold in {place}."
-                : "The last draw was {prevCode} on {prevDate}. The first prize went to ticket {ticket}.",
+                ? "The previous draw, {prevCode}, was on {prevDate}. Ticket {ticket}, sold in {place}, won the 1st prize."
+                : "The previous draw, {prevCode}, was on {prevDate}. Ticket {ticket} won the 1st prize.",
               { prevCode: previous.draw_code, prevDate: formatDate(previous.draw_date), ticket: previous.first.ticket, place },
             ),
           },
@@ -154,9 +154,9 @@ const UpcomingDraw = ({
         <section aria-labelledby="structure-heading">
           <h2 id="structure-heading">{t("{lottery} prize structure", values)}</h2>
           <p className="lead">
-            {t("Prize amounts from the last {lottery} draw, {prevCode}.", { lottery: lottery.name, prevCode: previous.draw_code })}
+            {t("Prize amounts as in the previous {lottery} draw, {prevCode}.", { lottery: lottery.name, prevCode: previous.draw_code })}
             {isBumper
-              ? ` ${t("The department can change them for a new bumper, so check the back of your ticket.")}`
+              ? ` ${t("These can change for a new bumper, so read the back of your ticket.")}`
               : ""}
           </p>
           <div className="sheet-scroll">
@@ -190,18 +190,18 @@ const UpcomingDraw = ({
         <section className="prose" aria-labelledby="last-heading">
           <h2 id="last-heading">{t("Last {lottery} result", values)}</h2>
           <p>
-            {t("{lottery} {prevCode} was drawn on {prevWeekday}, {prevDate}. The first prize went to ticket {ticket}.", {
+            {t("{lottery} {prevCode} was drawn on {prevWeekday}, {prevDate}, and ticket {ticket} won the 1st prize.", {
               lottery: lottery.name,
               prevCode: previous.draw_code,
               prevWeekday: formatWeekday(previous.draw_date),
               prevDate: formatDate(previous.draw_date),
               ticket: previous.first.ticket,
             })}
-            {previous.first.location ? ` ${t("Ticket sold in {place}", { place: titleCase(previous.first.location) })}.` : ""}
+            {previous.first.location ? ` ${t("Ticket sold at {place}", { place: titleCase(previous.first.location) })}.` : ""}
           </p>
           <p>
             <Link href={lotteryPath(lottery.code, previous.draw_date)}>
-              {t("See the full {lottery} {prevCode} result", { lottery: lottery.name, prevCode: previous.draw_code })}
+              {t("Open the full {lottery} {prevCode} result sheet", { lottery: lottery.name, prevCode: previous.draw_code })}
             </Link>
           </p>
         </section>
@@ -215,16 +215,16 @@ const UpcomingDraw = ({
       ) : null}
 
       <section className="prose" aria-labelledby="how-heading">
-        <h2 id="how-heading">{t("How to check the {lottery} {code} result", values)}</h2>
+        <h2 id="how-heading">{t("Checking the {lottery} {code} result sheet", values)}</h2>
         <p>
           {t(
-            "Keep your ticket ready before {time} on {date}. The first prize number is announced first and appears at the top of this page. The 2nd and 3rd prizes and the consolation prize follow, and the four-digit lower prizes are added over the next hour.",
+            "Have your ticket with you before {time} on {date}. The 1st prize number is announced first and shows at the top of this page. Next come the consolation, 2nd and 3rd prizes, and the four-digit lower prizes are added during the following hour.",
             values,
           )}
         </p>
         <p>
           {t(
-            "For the top prizes your series letters and all six digits must match. For the lower prizes only the last four digits count, in any series. You can also type your number into the ticket checker below once the result is out.",
+            "To win a top prize, the series letters and all six digits have to match. The lower prizes depend only on the last four digits, in any series. Once the result sheet is out, you can also enter your number in the ticket checker below.",
           )}
         </p>
       </section>

@@ -15,7 +15,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
   await initLocale(params);
   return pageMetadata({
     title: t("About {site}", { site: site.name }),
-    description: t("What {site} is, who runs it, where its results come from, how mistakes are corrected and what it does not do.", {
+    description: t("About {site}: who runs it, where its result sheets come from, how errors are fixed and what it does not do.", {
       site: site.name,
     }),
     path: "/about",
@@ -35,37 +35,37 @@ const AboutPage = async ({ params }: PageProps) => {
           heading: m("Who runs this website"),
           paragraphs: [
             OPERATOR
-              ? m("{site} is run by {operator} as an independent information service.")
-              : m("{site} is run privately as an independent information service."),
-            m("It is not operated by, endorsed by or affiliated with the Government of Kerala or the Directorate of Kerala State Lotteries."),
+              ? m("{site} is an independent information service operated by {operator}.")
+              : m("{site} is an independent information service, run privately."),
+            m("It has no official status: neither the Government of Kerala nor the Directorate of Kerala State Lotteries operates or endorses it, and it is not affiliated with either."),
           ],
         },
         {
           heading: m("Where the numbers come from"),
           paragraphs: [
-            m("Results are entered from the result sheet released by the Directorate of Kerala State Lotteries after each draw. During the draw the numbers are added as they are announced, starting with the first prize."),
-            m("Draws are held at Gorky Bhavan in Thiruvananthapuram: weekly lotteries at 3:00 PM and bumper lotteries at 2:00 PM Indian time."),
+            m("After each draw, results are copied from the result sheet issued by the Directorate of Kerala State Lotteries. While a draw is running, numbers are added as they are read out, beginning with the 1st prize."),
+            m("Every draw takes place at Gorky Bhavan, Thiruvananthapuram, at 3:00 PM IST for weekly lotteries and 2:00 PM IST for bumper lotteries."),
           ],
         },
         {
           heading: m("How we handle mistakes"),
           paragraphs: [
-            m("Transcription mistakes can happen. When we find one, or a visitor reports one, we check it against the official result and correct the page. The Kerala Government Gazette is the only result that counts for a claim, so always check your ticket against it."),
+            m("Mistakes in copying numbers are possible. If we spot one, or a visitor tells us about one, we compare it with the official result and fix the page. Only the Kerala Government Gazette result counts for a claim, so always check your ticket against it."),
           ],
         },
         {
           heading: m("What we do not do"),
           list: [
-            m("We do not sell or deliver lottery tickets. Kerala lottery tickets cannot legally be bought online."),
-            m("We do not predict numbers or publish guessing numbers."),
-            m("We never ask for money, bank details or a fee to release a prize."),
-            m("We do not pay, verify or process prize claims."),
+            m("No lottery tickets are sold or delivered by us, and Kerala State lottery tickets cannot lawfully be purchased online."),
+            m("Predictions and guessing numbers are never published on this site."),
+            m("We will never ask you for money, bank details or a fee in order to release a prize."),
+            m("We do not process, verify or pay prize claims."),
           ],
         },
         {
           heading: m("How the website is funded"),
           paragraphs: [
-            m("The website is free to use and currently shows no advertising. If advertising is added, it will be labelled as such and will have no influence on the results we publish."),
+            m("Using the website costs nothing, and it shows no advertising at present. Any advertising added later will be clearly labelled and will not affect the results we publish."),
           ],
         },
       ]}

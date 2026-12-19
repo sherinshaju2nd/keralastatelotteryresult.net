@@ -26,7 +26,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
     title: `${chartName()} – ${t("Latest Results by Date")}`,
     absoluteTitle: true,
     description: t(
-      "Browse past Kerala lottery results on {site}. The latest draws are listed first, with every earlier month one tap away.",
+      "Past Kerala State lottery result sheets on {site}, newest draws first, with each earlier month one tap away.",
       { site: site.name },
     ),
     path: "/results",
@@ -65,7 +65,7 @@ const ResultsPage = async ({ params }: PageProps) => {
       <Breadcrumbs items={[{ label: t(site.nav.results), path: "/results" }]} />
       <header className="page-head">
         <h1>{chartName()}</h1>
-        <p className="lead">{t("The 30 most recent draws. Choose a month below for anything older.")}</p>
+        <p className="lead">{t("The latest 30 draws. Pick a month below for older result sheets.")}</p>
       </header>
       {upcoming.length > 0 ? (
         <section aria-labelledby="upcoming-heading">

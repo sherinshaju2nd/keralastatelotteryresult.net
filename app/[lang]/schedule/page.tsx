@@ -16,9 +16,9 @@ interface PageProps {
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
   await initLocale(params);
   return pageMetadata({
-    title: t("Kerala lottery draw schedule: which lottery on which day"),
+    title: t("Kerala State lottery draw schedule: the lottery for each day"),
     description: t(
-      "The weekly Kerala lottery timetable: which lottery is drawn each day at 3 PM, its first prize and ticket price, plus the six bumper lotteries.",
+      "Kerala State lottery weekly timetable: the lottery drawn at 3 PM each day, with its first prize and ticket price, plus the six bumper lotteries.",
     ),
     path: "/schedule",
   });
@@ -33,7 +33,7 @@ const SchedulePage = async ({ params }: PageProps) => {
       <Breadcrumbs items={[{ label: t(site.nav.schedule), path: "/schedule" }]} />
       <header className="page-head">
         <h1>{t("Kerala lottery draw schedule")}</h1>
-        <p className="lead">{t("One lottery is drawn each day of the week. Today's row is highlighted.")}</p>
+        <p className="lead">{t("Each day of the week has one draw. The row for today is highlighted.")}</p>
       </header>
       {/* The table compares against the catalog's English day names, so today is passed in English. */}
       <ScheduleTable today={englishWeekday(today)} withBumpers announced={announced} />
@@ -41,7 +41,7 @@ const SchedulePage = async ({ params }: PageProps) => {
         <h2>{t("When a draw moves")}</h2>
         <p>
           {t(
-            "A draw can be postponed for a public holiday or a hartal. The Directorate announces the new date, and the result is published here on the day the draw is actually held. On a bumper day the bumper is drawn at 2:00 PM in place of that day's weekly lottery. Bumper dates change from year to year, so the months above are a guide until the date is announced.",
+            "Public holidays or a hartal can postpone a draw. The Directorate announces the new date, and the result sheet appears here on the day the draw really takes place. On a bumper day the bumper is drawn at 2:00 PM instead of that day's weekly lottery. As bumper dates move from year to year, the months above are only a guide until the date is announced.",
           )}
         </p>
       </section>

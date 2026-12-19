@@ -290,7 +290,7 @@ const StateGuide = ({ data }: { data: HomeData }) => {
           </div>
           <div>
             <dt>{t("Place")}</dt>
-            <dd>{t("Gorky Bhavan, near Bakery Junction, Thiruvananthapuram")}</dd>
+            <dd>{t("Gorky Bhavan (Bakery Junction), Thiruvananthapuram")}</dd>
           </div>
           <div>
             <dt>{t("1st prize")}</dt>
@@ -302,7 +302,7 @@ const StateGuide = ({ data }: { data: HomeData }) => {
           </div>
           <div>
             <dt>{t("Run by")}</dt>
-            <dd>{t("Kerala State Lotteries Department, Government of Kerala")}</dd>
+            <dd>{t("Government of Kerala, through the Kerala State Lotteries Department")}</dd>
           </div>
         </dl>
         <p>
@@ -467,7 +467,7 @@ const StateGuide = ({ data }: { data: HomeData }) => {
           </div>
           <div>
             <dt>{t("Head office")}</dt>
-            <dd>{t("Directorate of State Lotteries, Thiruvananthapuram")}</dd>
+            <dd>{t("Thiruvananthapuram (Directorate of State Lotteries)")}</dd>
           </div>
           <div>
             <dt>{t("Department")}</dt>

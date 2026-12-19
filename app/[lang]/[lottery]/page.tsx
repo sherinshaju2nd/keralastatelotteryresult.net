@@ -98,7 +98,7 @@ const LotteryPage = async ({ params }: LotteryPageProps) => {
         <div className="status">
           <div className="status-body">
             <p className="status-text">
-              {t(drawnToday ? "Today's {lottery} draw: {weekday}, {date} at {time}." : "Next {lottery} draw: {weekday}, {date} at {time}.", {
+              {t(drawnToday ? "Today's Kerala State lottery is {lottery}: {weekday}, {date}, with the draw at {time}." : "Coming up: the {lottery} draw on {weekday}, {date}, starting {time}.", {
                 lottery: name,
                 weekday: formatWeekday(nextDraw.date),
                 date: formatDate(nextDraw.date),
@@ -106,7 +106,7 @@ const LotteryPage = async ({ params }: LotteryPageProps) => {
               })}
             </p>
             <Link className="status-link" href={lotteryPath(lottery.code, nextDraw.date)}>
-              {t("{lottery} draw details, countdown and result", { lottery: name })}
+              {t("{lottery} result sheet, draw details and countdown", { lottery: name })}
             </Link>
           </div>
           <Countdown date={nextDraw.date} startMinutes={nextDraw.startMinutes} />
@@ -127,7 +127,7 @@ const LotteryPage = async ({ params }: LotteryPageProps) => {
         </section>
       ) : (
         <p className="empty">
-          {t("No {lottery} result has been published here yet. It will appear after the next draw.", { lottery: name })}
+          {t("There is no {lottery} result sheet here yet. It will be added after the next draw.", { lottery: name })}
         </p>
       )}
       <section className="panel" aria-labelledby="check-heading">
