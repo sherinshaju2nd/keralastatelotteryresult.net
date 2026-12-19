@@ -147,7 +147,7 @@ const BumperPage = async ({ params }: PageProps) => {
           </div>
         </section>
       ) : (
-        <p className="empty">{t("No bumper draw date is announced at the moment. The date is added here as soon as the department publishes it.")}</p>
+        <p className="empty">{t("The Kerala State Lotteries Department has not yet notified the next bumper draw date. It will be listed here once the notification is issued.")}</p>
       )}
 
       <section aria-labelledby="list-heading">
