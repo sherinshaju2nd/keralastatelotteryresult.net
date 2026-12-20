@@ -86,16 +86,16 @@ export const site: SiteConfig = {
   layout: { tiers: "table", weekStrip: false, sidebar: true, bottomNav: false, notice: true },
   monogram: "KS",
   seo: {
-    homeTitle: "Kerala State Lottery Result Today 3 PM – Full List",
+    homeTitle: "LIVE Kerala State Lottery Result Today 3 PM – Full List",
     homePhrase: "Kerala State Lottery Result Today",
     homeDescription:
       "Kerala State lottery result today at 3 PM with the complete prize list: 1st to 9th prize, consolation numbers and amounts. Yesterday's result and chart included.",
     titleSuffix: "Kerala State Lottery Result",
-    homeTitleToday: "{phrase} {numeric} {name}",
+    homeTitleToday: "LIVE {phrase} {numeric} | {name}",
     homeDescriptionToday:
-      "Kerala State lottery result today 3 PM, {weekday} {numeric}: {name} full prize list, 1st to 9th prize numbers, amounts and yesterday's result.",
-    keywords: ["kerala state lottery result","kerala state lottery result today","kerala state lottery result yesterday","kerala state lottery result today 3pm","kerala state lotteries result today","kerala state lottery result live","kerala lottery prize list"],
-    lotteryTitle: "{lottery} Lottery Result Today – Kerala State Lottery",
+      "Kerala State lottery result today live from 3 PM, {weekday} {numeric}: {name} full prize list, 1st to 9th prize numbers, amounts and yesterday's result.",
+    keywords: ["kerala state lottery result","kerala state lottery result today","kerala state today lottery result","kerala state lotteries result","kerala state lotteries result today","kerala state lottery result live","kerala state lottery result today 3pm","kerala state lottery result yesterday","kerala lottery result today","kerala lottery result today live","kerala lottery result yesterday","kerala lottery chart","kerala lottery monthly chart","statelottery kerala gov in result","kerala lottery prize list"],
+    lotteryTitle: "{lottery} Lottery Result Today Live – Kerala State Lottery",
     lotteryDescription:
       "{lottery} Kerala State lottery result with the full list of winning numbers for every prize tier, plus earlier {lottery} draws.",
     drawTitle: "{lottery} {code} Lottery Result {date} – Full List",
