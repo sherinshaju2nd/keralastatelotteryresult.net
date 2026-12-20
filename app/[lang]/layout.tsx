@@ -13,6 +13,9 @@ import { WEEKLY_LOTTERIES } from "@/lib/lotteries";
 import { SITE_URL, lotteryPath, site } from "@/lib/site";
 import "../globals.css";
 
+/** Search Console token for keralastatelotteryresult.net; GOOGLE_SITE_VERIFICATION overrides it. */
+const GOOGLE_SITE_VERIFICATION = "tKFmtp2_t0SLJmNnVMSUms9ZlO5uLpT-FUgJh8rAEKQ";
+
 interface LayoutProps {
   children: React.ReactNode;
   params: Promise<{ lang: string }>;
@@ -40,7 +43,7 @@ export const generateMetadata = async ({ params }: LayoutProps): Promise<Metadat
     },
     openGraph: { siteName: site.name, type: "website", locale: LOCALE_META[locale].ogLocale },
     twitter: { card: "summary_large_image" },
-    verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION || GOOGLE_SITE_VERIFICATION },
   };
 };
 
