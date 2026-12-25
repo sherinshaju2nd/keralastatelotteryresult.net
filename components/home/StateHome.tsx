@@ -2,12 +2,14 @@ import { FirstPrize, PrizeTiers } from "@/components/DrawResult";
 import NextBumper from "@/components/NextBumper";
 import ResultList from "@/components/ResultList";
 import { getDrawTitle, type Draw } from "@/lib/draws";
+import ScreenTabs from "@/components/ScreenTabs";
 import type { HomeData } from "@/lib/home";
 import { formatDate, formatWeekday } from "@/lib/i18n/format";
 import { t } from "@/lib/i18n/t";
 import { addDays, formatNumericDate } from "@/lib/time";
 import { FullResultLink, HomeFaq, NoResults, TodayDrawCard, TodayStatus } from "./blocks";
 import StateGuide, { StateDisclaimer, StateIntro } from "./StateGuide";
+import { screenTab } from "@/lib/screenTabs";
 
 /**
  * "Kerala State Lottery Result Today, Saturday 19.12.2026: Karunya KR-780 Full Prize List".
@@ -48,6 +50,14 @@ const ResultSheet = ({ draw, title }: { draw: Draw; title: string }) => (
   </section>
 );
 
+/** Tabs of this screen on phones. The first one holds every section the others do not name. */
+const TABS = [
+  screenTab("result", t("Result")),
+  screenTab("draw", t("Details"), ["glance-heading", "official-heading", "tiers-explained-heading", "facts-heading", "live-heading"], [".state-intro"]),
+  screenTab("recent", t("Recent"), ["recent-heading", "archive-heading"]),
+  screenTab("guide", t("Guide"), ["check-heading", "claim-heading", "buy-heading", "week-heading", "bumper-calendar-heading", "history-heading", "draw-method-heading", "about-site-heading", "faq-heading", "disclaimer-heading"]),
+];
+
 /**
  * State site: a register-style page. Before today's 1st prize is out, today's draw notice with its
  * timer comes first and yesterday's full result sheet follows it; once the 1st prize is out, today's
@@ -59,6 +69,7 @@ const StateHome = ({ data }: { data: HomeData }) => {
   const last = todayDraw ? null : (data.featured ?? data.previous);
   const lastIsYesterday = last?.draw_date === addDays(today, -1);
   return (
+    <ScreenTabs label={t("Parts of this page")} tabs={TABS}>
     <div className="stack">
       <header className="page-head">
         <StateHeading data={data} />
@@ -97,6 +108,7 @@ const StateHome = ({ data }: { data: HomeData }) => {
       <HomeFaq data={data} />
       <StateDisclaimer />
     </div>
+    </ScreenTabs>
   );
 };
 

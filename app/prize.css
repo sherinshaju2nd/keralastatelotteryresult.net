@@ -1,0 +1,94 @@
+/* ==========================================================================
+   The first prize as a 3D object: the counter drums of a draw machine
+   Arrival is CSS only. Leaning and the tap replay come from components/PrizeMotion.tsx,
+   which writes --rx / --ry (degrees) on the card.
+   ========================================================================== */
+
+.first[data-prize] {
+  container-type: inline-size;
+  transform: perspective(56rem) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc((var(--ry, 0) + var(--spin, 0)) * 1deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.first[data-prize] .first-number {
+  margin: 0.55rem 0;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.pn {
+  /* One character cell: the card's width shared by eight characters and a gap. */
+  --u: min(calc(100cqw / 9.5), 3rem);
+  display: flex;
+  align-items: center;
+}
+
+.pn-gap {
+  flex: none;
+  width: calc(var(--u) * 0.45);
+  overflow: hidden;
+  color: transparent;
+}
+
+.pn-c {
+  flex: none;
+}
+
+.first[data-prize] {
+  background: #ffffff;
+  box-shadow: 0 16px 26px -18px rgba(27, 42, 78, 0.65);
+}
+
+.pn {
+  gap: calc(var(--u) * 0.07);
+  width: max-content;
+  padding: calc(var(--u) * 0.14);
+  background: #0c1326;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px #3b4f82;
+  perspective: 30rem;
+}
+
+/* One drum: lit across the middle, dark at the top and bottom where it curves away. */
+.pn-c {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--u);
+  height: calc(var(--u) * 1.38);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #0b1124 0%, #1b2a4e 20%, #314883 49%, #16223f 51%, #1b2a4e 80%, #0b1124 100%);
+  color: #ffffff;
+  font-size: calc(var(--u) * 0.92);
+  animation: drum-in 0.9s cubic-bezier(0.15, 0.75, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 80ms);
+}
+
+.pn-c[data-kind="letter"] {
+  background: linear-gradient(180deg, #2c0a12 0%, #6d1c2b 20%, #a8324a 49%, #5a1724 51%, #6d1c2b 80%, #2c0a12 100%);
+}
+
+/* The window's centre line. */
+.pn-c::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.pn-gap {
+  width: calc(var(--u) * 0.3);
+}
+
+@keyframes drum-in {
+  from {
+    transform: rotateX(-450deg);
+  }
+}

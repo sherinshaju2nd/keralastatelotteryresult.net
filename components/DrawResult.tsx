@@ -1,4 +1,5 @@
 import NumberFinder from "./NumberFinder";
+import PrizeNumber from "./PrizeNumber";
 import ShareButton from "./ShareButton";
 import { hasFirstPrize, type Draw } from "@/lib/draws";
 import { t, tCount } from "@/lib/i18n/t";
@@ -18,12 +19,14 @@ export const FirstPrize = ({ draw }: { draw: Draw }) => {
   }
   const place = titleCase(draw.first.location);
   return (
-    <div className="first">
+    <div className="first" data-prize="drums">
       <p className="first-label">
         {t("1st Prize")}
         {tier.amount ? <span className="first-amount"> {tier.amount}</span> : null}
       </p>
-      <p className="first-number">{draw.first.ticket}</p>
+      <p className="first-number">
+        <PrizeNumber ticket={draw.first.ticket ?? ""} />
+      </p>
       {place ? <p className="first-place">{t("Ticket sold at {place}", { place })}</p> : null}
     </div>
   );
@@ -83,20 +86,21 @@ export const PrizeTiers = ({ draw, layout = "blocks" }: { draw: Draw; layout?: "
       <div className="result-scope">
         <ResultTools draw={draw} />
         <div className="sheet-scroll">
-          <table className="sheet">
-            <thead>
-              <tr>
-                <th scope="col">{t("Prize")}</th>
-                <th scope="col">{t("Amount")}</th>
-                <th scope="col">{t("Winning numbers")}</th>
+          {/* Phones lay the rows out as a grid (app/app.css); the roles keep it a table for screen readers. */}
+          <table className="sheet" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">{t("Prize")}</th>
+                <th scope="col" role="columnheader">{t("Amount")}</th>
+                <th scope="col" role="columnheader">{t("Winning numbers")}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {tiers.map((tier) => (
-                <tr key={tier.key}>
-                  <th scope="row">{t(tier.label)}</th>
-                  <td className="sheet-amount">{tier.amount || "–"}</td>
-                  <td>
+                <tr key={tier.key} role="row">
+                  <th scope="row" role="rowheader">{t(tier.label)}</th>
+                  <td className="sheet-amount" role="cell">{tier.amount || "–"}</td>
+                  <td role="cell">
                     <ul className="nums">
                       {tier.tickets.map((ticket, index) => (
                         <li key={`${ticket}-${index}`}>{ticket}</li>

@@ -24,8 +24,6 @@ export interface SiteConfig {
     weekStrip: boolean;
     /** Standing list of lotteries beside the page. */
     sidebar: boolean;
-    /** Fixed navigation bar at the bottom on phones. */
-    bottomNav: boolean;
     /** "Not the official site" line above the header. */
     notice: boolean;
   };
@@ -83,7 +81,7 @@ export const site: SiteConfig = {
   tagline: "Complete prize lists for every Kerala State lottery draw",
   slugSuffix: "-lottery-result",
   colors: { brand: "#1B2A4E", brandDark: "#111B36", accent: "#8A2638", paper: "#FFFFFF", ink: "#141A2B" },
-  layout: { tiers: "table", weekStrip: false, sidebar: true, bottomNav: false, notice: true },
+  layout: { tiers: "table", weekStrip: false, sidebar: true, notice: true },
   monogram: "KS",
   seo: {
     homeTitle: "LIVE Kerala State Lottery Result Today 3 PM – Full List",
